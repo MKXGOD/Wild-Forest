@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 393cee04ad8af9241ac35f599144ec36, type: 3}
+  m_Name: AxeReceipt
+  m_EditorClassIdentifier: Assembly-CSharp::ReceiptData
+  Name: Axe
+  ListOfIngredients:
+  - ItemData: {fileID: 11400000, guid: 7e044353cf71c504ca388337b6951d94, type: 2}
+    Amount: 3
+  - ItemData: {fileID: 11400000, guid: 81fd4f78c7475c74cad4e7509fcffe20, type: 2}
+    Amount: 2
+  ResultItem: {fileID: 11400000, guid: 6f2aed6136175db499e954b5c74996f0, type: 2}
