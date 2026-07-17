@@ -21,6 +21,8 @@ public class World : MonoBehaviour
         _timeSystem = new TimeSystem();
         _stateMachine = new TimeStateMachine();
 
+        _stateMachine.OnDayPartChanged += _player.SetDayPart;
+
         _timeSystem.OnDayPartChanged += HandleDayPartChanged;
         _timeSystem.OnDayChanged += HandleDayChanged;
 

@@ -113,15 +113,18 @@ public class Inventory
         var slot = GetSlot(index);
         if (slot == null || slot.IsEmpty)
             return;
-    
-        slot.Item.Use(player);
-    
-        slot.Amount--;
-    
-        if (slot.Amount <= 0)
+
+        bool consumed = slot.Item.Use(player);
+
+        if (consumed)
         {
-            slot.Item = null;
-            slot.Amount = 0;
+            slot.Amount--;
+
+            if (slot.Amount <= 0)
+            {
+                slot.Item = null;
+                slot.Amount = 0;
+            }
         }
 
         OnChanged?.Invoke();

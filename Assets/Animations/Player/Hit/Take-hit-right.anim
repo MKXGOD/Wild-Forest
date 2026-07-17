@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Idle-backward
+  m_Name: Take-hit-right
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,13 +21,15 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 6056026867622509819, guid: 15fb43ceaa0160f4bb8fe106988fb294, type: 3}
-    - time: 0.21666667
-      value: {fileID: 5855621453584611784, guid: 15fb43ceaa0160f4bb8fe106988fb294, type: 3}
-    - time: 0.45
-      value: {fileID: -8275265464840019079, guid: 15fb43ceaa0160f4bb8fe106988fb294, type: 3}
-    - time: 0.6666667
-      value: {fileID: 3122975804757844383, guid: 15fb43ceaa0160f4bb8fe106988fb294, type: 3}
+      value: {fileID: 7727296722536196303, guid: 8a5250c20499f9b4bae45529dbb22a5e, type: 3}
+    - time: 0.11666667
+      value: {fileID: -3074855099215011940, guid: 8a5250c20499f9b4bae45529dbb22a5e, type: 3}
+    - time: 0.23333333
+      value: {fileID: 8181232856532891320, guid: 8a5250c20499f9b4bae45529dbb22a5e, type: 3}
+    - time: 0.35
+      value: {fileID: 7758980433148582107, guid: 8a5250c20499f9b4bae45529dbb22a5e, type: 3}
+    - time: 0.46666667
+      value: {fileID: 2848106291088292194, guid: 8a5250c20499f9b4bae45529dbb22a5e, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -50,16 +52,17 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 6056026867622509819, guid: 15fb43ceaa0160f4bb8fe106988fb294, type: 3}
-    - {fileID: 5855621453584611784, guid: 15fb43ceaa0160f4bb8fe106988fb294, type: 3}
-    - {fileID: -8275265464840019079, guid: 15fb43ceaa0160f4bb8fe106988fb294, type: 3}
-    - {fileID: 3122975804757844383, guid: 15fb43ceaa0160f4bb8fe106988fb294, type: 3}
+    - {fileID: 7727296722536196303, guid: 8a5250c20499f9b4bae45529dbb22a5e, type: 3}
+    - {fileID: -3074855099215011940, guid: 8a5250c20499f9b4bae45529dbb22a5e, type: 3}
+    - {fileID: 8181232856532891320, guid: 8a5250c20499f9b4bae45529dbb22a5e, type: 3}
+    - {fileID: 7758980433148582107, guid: 8a5250c20499f9b4bae45529dbb22a5e, type: 3}
+    - {fileID: 2848106291088292194, guid: 8a5250c20499f9b4bae45529dbb22a5e, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.68333334
+    m_StopTime: 0.48333335
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

@@ -1,0 +1,247 @@
+# Wild Forest — AI GDD
+
+## Project Overview
+
+Wild Forest — 2D top-down pixel-art survival game inspired by Stardew Valley and Don't Starve.
+
+Player is trapped in a dangerous forest and must survive by gathering resources, crafting tools, maintaining a base, surviving cold nights, and eventually restoring communication with the outside world.
+
+Engine: Unity 6
+
+Genre: Survival / Crafting / Base Defense
+
+Perspective: Top-down 2D
+
+Art Style: Pixel Art
+
+---
+
+# Core Gameplay Loop
+
+Day:
+
+* Gather resources
+* Explore forest
+* Craft items
+* Improve equipment
+* Prepare for night
+
+Night:
+
+* Temperature drops
+* Monsters appear
+* Campfire becomes critical
+* Base must be defended
+
+Long-term:
+
+* Upgrade house
+* Unlock better tools
+* Discover story notes
+* Restore radio station
+* Escape / contact civilization
+
+---
+
+# Current Implemented Systems
+
+## Player
+
+* Movement
+* Directional animations
+* Attack system
+* Health system
+* Damage receiving
+* Death/Game Over
+
+## Inventory
+
+* Item slots
+* Stackable items
+* Item usage
+* Hotkeys 1-9
+
+## Resource Gathering
+
+* Trees
+* Stones
+* Resource nodes
+* Item pickups
+
+## Crafting
+
+* Craft recipes
+* Craft manager
+* Workbench
+* Craft UI
+
+## Enemies
+
+* Enemy AI
+* Chasing player
+* Attacking player
+* Night spawning
+
+## World
+
+* Day/Night cycle
+* Lighting controller
+* Time state machine
+
+---
+
+# Development Roadmap
+
+## Phase 1 — Survival Foundation
+
+### 1. Cold System
+
+Player has temperature value.
+
+Requirements:
+
+* Temperature decreases at night.
+* Temperature increases near heat sources.
+* Freezing causes penalties and eventually damage.
+
+### 2. Campfire
+
+Requirements:
+
+* Craftable.
+* Placeable in world.
+* Generates heat.
+* Works for limited time.
+
+### 3. Fuel System
+
+Fuel examples:
+
+* Wood
+* Coal
+
+Requirements:
+
+* Campfire consumes fuel.
+* Fuel extends burn duration.
+
+---
+
+## Phase 2 — Base Gameplay
+
+### 4. House System
+
+House becomes player's primary base.
+
+Requirements:
+
+* Durability.
+* Upgrade levels.
+* Visual progression.
+
+### 5. Night Attacks
+
+Requirements:
+
+* Monsters attack house.
+* Monsters attack player.
+* House can be destroyed.
+
+### 6. House Repair
+
+Requirements:
+
+* Consume resources.
+* Restore durability.
+
+---
+
+## Phase 3 — Progression
+
+### 7. Daytime Threats
+
+Add wolves.
+
+Requirements:
+
+* Spawn during daytime.
+* Patrol forest.
+* Attack player.
+
+### 8. New Resources
+
+Resources:
+
+* Iron Ore
+* Coal
+
+### 9. Better Tools
+
+Tool tiers:
+
+* Wooden
+* Stone
+* Iron
+
+Benefits:
+
+* Faster gathering
+* Higher durability
+
+---
+
+## Phase 4 — Exploration
+
+### 10. Notes
+
+Story notes placed in world.
+
+Purpose:
+
+* Lore
+* Objectives
+* Environmental storytelling
+
+### 11. Abandoned Locations
+
+Examples:
+
+* Hunter camp
+* Ruined cabin
+* Old radio tower
+
+---
+
+## Phase 5 — Main Story
+
+### 12. Radio Station
+
+Player discovers damaged radio station.
+
+### 13. Repair Radio Station
+
+Requires:
+
+* Rare resources
+* Exploration
+* Progression
+
+### 14. Ending
+
+After restoring communication:
+
+* Signal received
+* Story conclusion
+* Win condition reached
+
+---
+
+# Design Principles
+
+* Survival first.
+* Every resource should have purpose.
+* Night must be dangerous.
+* Base should matter.
+* Exploration should reward player.
+* Systems should interact with each other.
+* No feature should exist in isolation.

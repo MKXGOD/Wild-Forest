@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27e5a2f569cba294c82378a47ec15d2d, type: 3}
+  m_Name: Campfire
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingItemData
+  Id: 0005
+  Name: Campfire
+  Icon: {fileID: -1773794928376962842, guid: c8d479fec0bfd3e48aa8e2842d426af7, type: 3}
+  IsStackable: 0
+  MaxStackSize: 1
+  BuildingPrefab: {fileID: 7069713623819551537, guid: 0a81b133d79583f40a5cec98cf441eb5, type: 3}

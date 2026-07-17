@@ -12,6 +12,8 @@ public class MovementController
     private float _lastMoveTime = -999f;
     private const float MoveStopDelay = 0.05f;
 
+    public Vector2 FacingDirection { get; private set; } = Vector2.down;
+
     public MovementController(MovementControllerSettings settings)
     {
         _rigidbody2d = settings.Rigidbody;
@@ -27,6 +29,7 @@ public class MovementController
         if (_moveInput.sqrMagnitude > 0.01f)
         {
             _lastMoveTime = Time.time;
+            FacingDirection = _moveInput.normalized;
         }
 
         UpdateAnimation();

@@ -8,5 +8,5 @@ public abstract class ItemData : ScriptableObject
     public bool IsStackable;
     public int MaxStackSize = 99;
 
-    public abstract void Use(PlayerController player);
+    public abstract bool Use(PlayerController player);
 }

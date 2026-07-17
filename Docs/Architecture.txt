@@ -1,0 +1,401 @@
+# Wild Forest — Code Architecture
+
+## General Principles
+
+Architecture follows several rules:
+
+1. Single Responsibility Principle.
+2. Gameplay logic separated from UI.
+3. Data stored in ScriptableObjects.
+4. Systems communicate through events whenever possible.
+5. Components should remain modular and reusable.
+
+---
+
+# Current High-Level Structure
+
+## Characters
+
+BaseCharacter
+
+Responsibilities:
+
+* Health
+* Damage receiving
+* Death logic
+
+Inherited by:
+
+* PlayerController
+* EnemyController
+
+---
+
+## Player
+
+PlayerController
+
+Responsibilities:
+
+* Connect gameplay systems.
+* Store inventory reference.
+* Store player state.
+
+Uses:
+
+* MovementController
+* AttackController
+
+PlayerController should not directly contain movement or attack logic.
+
+---
+
+## Movement
+
+MovementController
+
+Responsibilities:
+
+* Read movement input.
+* Move Rigidbody2D.
+* Update movement state.
+
+---
+
+## Combat
+
+AttackController
+
+Responsibilities:
+
+* Attack execution.
+* Damage detection.
+* Hitbox processing.
+
+CharacterHitbox
+
+Responsibilities:
+
+* Receive damage.
+* Forward damage to owner.
+
+---
+
+# Inventory System
+
+Inventory
+
+Responsibilities:
+
+* Store slots.
+* Add items.
+* Remove items.
+* Stack items.
+* Query resources.
+
+InventorySlot
+
+Responsibilities:
+
+* Item reference.
+* Quantity.
+
+InventoryItemData (ScriptableObject)
+
+Responsibilities:
+
+* Static item definition.
+
+Contains:
+
+* ID
+* Name
+* Icon
+* Stack size
+* Item type
+
+---
+
+# Resource System
+
+ResourceNode
+
+Base resource class.
+
+Inherited by:
+
+* TreeNode
+* StoneNode
+
+Responsibilities:
+
+* Resource health.
+* Resource destruction.
+* Resource drops.
+
+---
+
+# Item Pickup System
+
+ItemPickup
+
+Responsibilities:
+
+* World item representation.
+* Transfer item into inventory.
+
+---
+
+# Crafting System
+
+CraftRecipe (ScriptableObject)
+
+Contains:
+
+* Ingredients
+* Results
+
+RecipeDatabase
+
+Contains:
+
+* All recipes
+
+CraftManager
+
+Responsibilities:
+
+* Check requirements.
+* Consume resources.
+* Create crafted item.
+
+Workbench
+
+Responsibilities:
+
+* Provide crafting interaction.
+
+---
+
+# Enemy System
+
+EnemyController
+
+Responsibilities:
+
+* State control.
+* Chasing player.
+* Attacking player.
+
+EnemySpawner
+
+Responsibilities:
+
+* Spawn enemies.
+* Despawn enemies.
+
+NightSpawnManager
+
+Responsibilities:
+
+* Spawn logic based on time of day.
+
+---
+
+# Time System
+
+TimeSystem
+
+Responsibilities:
+
+* Current time.
+* Day progression.
+* Time events.
+
+TimeStateMachine
+
+States:
+
+* Morning
+* Day
+* Evening
+* Night
+
+LightingController
+
+Responsibilities:
+
+* World lighting.
+* Visual transitions.
+
+---
+
+# UI Layer
+
+Rule:
+
+UI never contains gameplay logic.
+
+UI only:
+
+* Displays data.
+* Sends user actions.
+
+Examples:
+
+HealthUI
+InventoryUI
+CraftUI
+GameOverUI
+
+---
+
+# Planned Systems
+
+## Cold System
+
+Recommended structure:
+
+TemperatureController
+
+* Current temperature
+* Freezing logic
+* Temperature modifiers
+
+HeatSource
+
+* Heat radius
+* Heat strength
+
+Campfire
+
+* Fuel consumption
+* Heat generation
+
+---
+
+## Building System
+
+BuildingBase
+
+Responsibilities:
+
+* Placement
+* Durability
+
+Inherited by:
+
+* Campfire
+* House
+* Future structures
+
+BuildingPlacementController
+
+Responsibilities:
+
+* Placement preview
+* Grid validation
+* Construction
+
+---
+
+## House System
+
+HouseController
+
+Responsibilities:
+
+* Durability
+* Upgrades
+* Repair
+
+---
+
+## Save System
+
+SaveManager
+
+Responsibilities:
+
+* Save game
+* Load game
+
+Should save:
+
+* Inventory
+* Time
+* Buildings
+* Player stats
+* World state
+
+---
+
+# Folder Structure
+
+Scripts/
+
+Core/
+
+* Managers
+* Save
+* Time
+
+Characters/
+
+* Player
+* Enemy
+
+Combat/
+
+* Attack
+* Hitbox
+
+Inventory/
+
+* Inventory
+* Items
+
+Resources/
+
+* Nodes
+* Drops
+
+Crafting/
+
+* Recipes
+* Workbench
+
+Buildings/
+
+* Campfire
+* House
+
+UI/
+
+* Health
+* Inventory
+* Crafting
+
+ScriptableObjects/
+
+* Items
+* Recipes
+* Enemies
+
+World/
+
+* Spawning
+* Environment
+
+---
+
+# Important Rule For AI Agents
+
+When adding new features:
+
+1. Prefer extending existing systems.
+2. Avoid putting gameplay logic into UI.
+3. Avoid large PlayerController classes.
+4. Use ScriptableObjects for game data.
+5. Keep systems independent.
+6. Maintain compatibility with future House, Campfire and Save systems.

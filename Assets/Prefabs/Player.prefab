@@ -67,8 +67,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.034617424, y: -0.034617543}
-  m_Size: {x: 0.6825285, y: 1.2265873}
+  m_Offset: {x: 0.15, y: 0.05}
+  m_Size: {x: 0.7, y: 1.5}
   m_Direction: 0
 --- !u!114 &661325755283989970
 MonoBehaviour:
@@ -291,7 +291,15 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 5101672501634375146}
   LastAttackTime: 2
   _moveActionReference: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  _attackActionReference: {fileID: 0}
+  _attackActionReference: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _maxTemperature: 100
+  _minTemperature: 0
+  _initialTemperature: 100
+  _morningWarmingRate: 1
+  _dayWarmingRate: 1.5
+  _eveningCoolingRate: 1
+  _nightCoolingRate: 2.3
+  _freezeDamagePerSecond: 1
 --- !u!114 &2306429307395732536
 MonoBehaviour:
   m_ObjectHideFlags: 0
